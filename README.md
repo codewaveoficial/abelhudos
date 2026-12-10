@@ -1,6 +1,6 @@
-# MM — Mundo Melípona
+# AC — Abelhudos Capixabas
 
-Portal editorial em português sobre abelhas nativas sem ferrão, meliponicultura, plantas e biodiversidade, com início editorial pelo Espírito Santo.
+Portal editorial em português sobre abelhas nativas sem ferrão, meliponicultura responsável e biodiversidade, com início editorial pelo Espírito Santo.
 
 ## Executar
 
@@ -14,13 +14,16 @@ Portal editorial em português sobre abelhas nativas sem ferrão, meliponicultur
 - `/`
 - `/conheca-as-abelhas` e `/abelhas/:slug`
 - `/meliponicultura` e `/meliponicultura/:slug`
-- `/plantas-para-abelhas`
+- `/abelhas-sem-ferrao` (resumo educativo para o QR)
+- As antigas rotas `/plantas-para-abelhas` e `/plantas/:slug` levam à ficha da Jataí, onde estão contextualizados os 47 registros locais.
 - `/curiosidades` e `/curiosidades/:slug`
 - `/artigos/:slug`
 - `/diario`, `/nosso-projeto`, `/contato`, `/privacidade`
 - `/aviso-iscas`, `/admin`
 
 O conteúdo está estruturado em `src/data/content.ts` e servido pela interface `src/services/contentService.ts`, pronta para substituição por uma API. O painel de edição não está habilitado: uma API e autenticação real são necessárias antes de expor operações administrativas.
+
+O pasto estudado da Jataí está integrado à ficha da espécie e mantém filtros por nome e estação, com ressalvas sobre o escopo local.
 
 Para gerar sitemap com URLs públicas, defina `VITE_SITE_URL=https://seu-dominio` antes de `npm run build`. O aviso com QR Code solicita a imagem ao gerador externo apenas após a geração e deve ser usado com o endereço HTTPS publicado.
 
