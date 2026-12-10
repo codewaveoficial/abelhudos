@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Arquivos locais de revisão, não usados pelo site
+/Logo - Acesso Remoto refinado.png
+/public/images/_remote-cephalotrigona-check.bin
