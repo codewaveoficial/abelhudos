@@ -1,7 +1,63 @@
-import { useMemo } from 'react'
 import { contentService } from '../services/contentService'
-import { PageIntro, Seo, SourceList } from '../components/site'
-import { routeHref } from '../components/site'
-import type { Article } from '../types'
+import { PageIntro, Seo, SourceList, routeHref } from '../components/site'
+import { RichText } from '../components/RichText'
+import { VideoCard } from '../components/VideoCard'
+import { videosByIds } from '../data/portalVideos'
 import { NotFoundPage } from './system'
-export function CuriosityArticlePage({slug}:{slug:string}){const items=useMemo<Article[]>(()=>contentService.listArticles(),[ ]);const item=items.find(a=>a.slug===slug);if(!item)return <NotFoundPage/>;return <><Seo title={item.title} description={item.excerpt}/><PageIntro eyebrow={`ARTIGO · ${item.category} · ${item.readTime}`} title={<>{item.title}<br/><em>Conhecimento com raízes.</em></>} lead={item.excerpt}/><section className="content-wrap article-page"><div className="prose">{item.body.split('\n\n').map((p,i)=><p key={i}>{p}</p>)}<h3>Referências</h3><SourceList items={item.sources}/><a className="text-link" href={routeHref('/curiosidades')}>← Voltar ao conteúdo</a></div></section></>}
+
+const items = contentService.listArticles()
+
+export function CuriosityArticlePage({ slug }: { slug: string }) {
+  const item = items.find(article => article.slug === slug)
+  if (!item) return <NotFoundPage />
+
+  const relatedVideos = videosByIds(item.videoIds)
+
+  return (
+    <>
+      <Seo title={item.title} description={item.excerpt} />
+      <PageIntro
+        eyebrow={`${item.category} · ${item.readTime} de leitura`}
+        title={<>{item.title}</>}
+        lead={item.excerpt}
+      />
+      <section className="content-wrap article-page">
+        <article className="prose reading-prose rich-curiosity-body">
+          <RichText text={item.body} />
+          {item.slug === 'jardins-polinizadores' && (
+            <div className="article-cta-box">
+              <a className="button button-green" href={routeHref('/plantas-para-abelhas')}>
+                Abrir o guia completo de Plantas para abelhas →
+              </a>
+            </div>
+          )}
+        </article>
+
+        {relatedVideos.length > 0 && (
+          <section className="curiosity-article-videos" aria-labelledby="artigo-videos-titulo">
+            <h2 id="artigo-videos-titulo">Vídeo oficial sobre polinizadores que não fazem mel coletivo</h2>
+            <div className="curiosity-videos-grid">
+              {relatedVideos.map(video => (
+                <VideoCard key={video.id} video={video} compact />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="reference-panel curiosity-sources-panel">
+          <h2>Referências</h2>
+          <SourceList items={item.sources} />
+          <p className="reference-disclaimer">
+            Referências citadas para consulta bibliográfica, sem representar vínculo institucional com o portal.
+          </p>
+        </div>
+
+        <p style={{ marginTop: 28 }}>
+          <a className="text-link" href={routeHref('/curiosidades')}>
+            ← Voltar ao conteúdo
+          </a>
+        </p>
+      </section>
+    </>
+  )
+}
